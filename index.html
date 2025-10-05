@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adopt a Pet!</title>
+</head>
+<style>
+    .dog-card { border: 5px solid #ccc; border-radius: 5px; padding: 10px; margin: 5px; background: #f9f9f9; }
+</style>
+<body>
+
+    <label for="minAge">Please enter the minimum age for the dog:</label>
+    <input type="number" id="minAge" placeholder="Enter age in years">
+    <button onclick="filterDogs()">Find Dogs</button>
+    <div class="dog-list" id="dogList"></div>
+
+    <script>
+    function filterDogs() {
+        const minAge = parseInt(document.getElementById("minAge").value);
+        const selectedDogs = [];
+
+        for (let i = 0; i < allDogs.length; i++) {
+            if(allDogs[i].age >= minAge) {
+                selectedDogs.push(allDogs[i])
+            }
+        }
+        displayDogs(selectedDogs);
+    }
+
+    function displayDogs(dogs) {
+        const dogList = document.getElementById("dogList");
+
+        if (dogs.length === 0) {
+            dogList.innerHTML = '<div class="no-dogs">No dogs found matching your criteria.</div>';
+            return;
+        }
+
+        for(let i = 0; i < dogs.length; i++) {
+            const dog = dogs[i];
+            const card = document.createElement('div');
+            card.className = 'dog-card';
+
+            card.innerHTML = 
+            `   <h3>${dog.dogName}</h3>
+                <p><strong>Breed:</strong> ${dog.breed}</p>
+                <p><strong>Age:</strong> ${dog.age} years</p>
+            `;
+            dogList.appendChild(card);
+
+        }
+    }
+
+    const allDogs = [
+    {
+        dogName: "Abby",
+        breed: "Boxer Mix",
+        age: 4
+    },
+    {
+        dogName: "Andy",
+        breed: "Terrier / American Pit Bull Mix",
+        age: 6
+    },
+    {
+        dogName: "Anthony",
+        breed: "Terrier / Pit Bull Mix",
+        age: 7
+    },
+    {
+        dogName: "Apollo",
+        breed: "Terrier / Pit Bull Mix",
+        age: 4
+    },
+    {
+        dogName: "Auggie",
+        breed: "Terrier Mix",
+        age: 2
+    },
+    {
+        dogName: "Axel",
+        breed: "Terrier / American Pit Bull Mix",
+        age: 3
+    },
+    {
+        dogName: "Bane",
+        breed: "Terrier / Pit Bull Mix",
+        age: 2
+    },
+    {
+        dogName: "Barnaby",
+        breed: "Terrier Mix",
+        age: 11
+    },
+    {
+        dogName: "Basil",
+        breed: "Terrier / Staffordshire Bull Mix",
+        age: 2
+    },
+    {
+        dogName: "Bebe",
+        breed: "Terrier / American Pit Bull Mix",
+        age: 7
+    }   
+];
+    </script>
+</body>
+</html>
